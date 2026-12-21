@@ -1,0 +1,66 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+/* Print layout isolation for A4, 80mm, and 58mm thermal receipts */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #print-invoice-root,
+  #print-invoice-root * {
+    visibility: visible !important;
+  }
+
+  #print-invoice-root {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  #print-invoice-root.layout-a4 {
+    width: 190mm !important;
+    padding: 8mm !important;
+  }
+
+  #print-invoice-root.layout-80mm {
+    width: 76mm !important;
+    padding: 2mm !important;
+    font-size: 11px !important;
+  }
+
+  #print-invoice-root.layout-58mm {
+    width: 54mm !important;
+    padding: 1.5mm !important;
+    font-size: 10px !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
